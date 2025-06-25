@@ -13,6 +13,24 @@ _A plugin for [Obsidian](https://obsidian.md) that sorts todos by completion sta
 - **Efficient Performance**: Optimized to handle large notes with minimal performance impact.
 - **User-Friendly Settings**: Easily configure the plugin settings through the Obsidian settings tab.
 
+## Example
+
+Click any checkbox to toggle it and switch Obsidian Tab (or close the file):
+
+```markdown
+- [ ] Schedule dentist appointment <-- Click this checkbox
+- [ ] Review project proposal
+- [x] Update portfolio website (already completed)
+```
+
+Becomes:
+
+```markdown
+- [ ] Review project proposal ← Unticked stays on top
+- [x] Schedule dentist appointment ← Newly completed moves here
+- [x] Update portfolio website ← Existing completed items
+```
+
 ## Installation
 
 1. Browse to the "Community Plugins" section in your Obsidian settings.
