@@ -9,26 +9,42 @@ _A plugin for [Obsidian](https://obsidian.md) that sorts todos by completion sta
 ## Features
 
 - **Automatic Sorting**: Automatically sorts todos in your notes whenever a file is opened.
+- **Four-Tier Priority System**: Sorts tasks by status: incomplete → in-progress → completed → canceled.
 - **Customizable Sort Order**: Choose whether completed tasks appear at the top or bottom of your list.
 - **Efficient Performance**: Optimized to handle large notes with minimal performance impact.
 - **User-Friendly Settings**: Easily configure the plugin settings through the Obsidian settings tab.
+
+## Task Status Priority
+
+The plugin recognizes four different task statuses and sorts them accordingly:
+
+| Status      | Syntax          | Description                                             |
+| ----------- | --------------- | ------------------------------------------------------- |
+| Incomplete  | `- [ ]`         | Tasks not yet started (space character)                 |
+| In-Progress | `- [/]` `- [!]` | Tasks in progress (any character except space, x, or -) |
+| Completed   | `- [x]`         | Finished tasks                                          |
+| Canceled    | `- [-]`         | Canceled/abandoned tasks                                |
 
 ## Example
 
 Click any checkbox to toggle it and switch Obsidian Tab (or close the file):
 
 ```markdown
-- [ ] Schedule dentist appointment <-- Click this checkbox
-- [ ] Review project proposal
-- [x] Update portfolio website (already completed)
+- [x] Update portfolio website
+- [ ] Schedule dentist appointment
+- [/] Review project proposal (in progress)
+- [-] Old task (canceled)
+- [ ] Buy groceries
 ```
 
-Becomes:
+With **Completed at bottom** (default), becomes:
 
 ```markdown
-- [ ] Review project proposal ← Unticked stays on top
-- [x] Schedule dentist appointment ← Newly completed moves here
-- [x] Update portfolio website ← Existing completed items
+- [ ] Schedule dentist appointment ← Incomplete tasks first
+- [ ] Buy groceries
+- [/] Review project proposal (in progress) ← In-progress tasks
+- [x] Update portfolio website ← Completed tasks
+- [-] Old task (canceled) ← Canceled tasks last
 ```
 
 ## Installation
