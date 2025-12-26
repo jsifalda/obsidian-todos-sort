@@ -1,114 +1,183 @@
-import { SortOrder, sortTodos } from "./sort";
+import { SortOrder, sortTodos } from "./sort"
 
 test("sort incomplete", () => {
   const input = `
 - [ ] a
 - [ ] b
 - [ ] c
-`;
+`
   const expectedOutput = `
 - [ ] a
 - [ ] b
 - [ ] c
-`;
-  const result = sortTodos(input, SortOrder.COMPLETED_TOP);
-  expect(result.output).toBe(expectedOutput);
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_TOP)
+  expect(result.output).toBe(expectedOutput)
   expect(result.lineMap).toStrictEqual({
     0: 0,
     1: 1,
     2: 2,
     3: 3,
     4: 4,
-  });
-});
+  })
+})
 
 test("sort mixed, already sorted", () => {
   const input = `
 - [x] a
 - [ ] b
 - [ ] c
-`;
+`
   const expectedOutput = `
 - [x] a
 - [ ] b
 - [ ] c
-`;
-  const result = sortTodos(input, SortOrder.COMPLETED_TOP);
-  expect(result.output).toBe(expectedOutput);
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_TOP)
+  expect(result.output).toBe(expectedOutput)
   expect(result.lineMap).toStrictEqual({
     0: 0,
     1: 1,
     2: 2,
     3: 3,
     4: 4,
-  });
-});
+  })
+})
 
 test("sort mixed, not sorted", () => {
   const input = `
 - [ ] a
 - [x] b
 - [ ] c
-`;
+`
   const expectedOutput = `
 - [x] b
 - [ ] a
 - [ ] c
-`;
-  const result = sortTodos(input, SortOrder.COMPLETED_TOP);
-  expect(result.output).toBe(expectedOutput);
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_TOP)
+  expect(result.output).toBe(expectedOutput)
   expect(result.lineMap).toStrictEqual({
     0: 0,
     1: 2,
     2: 1,
     3: 3,
     4: 4,
-  });
-});
+  })
+})
 
-test("sort todos with different inner chars",  () => {
+test("sort todos with different inner chars", () => {
   const input = `
 - [ ] a
 - [-] b
 - [!] c
-`;
+`
   const expectedOutput = `
 - [-] b
 - [!] c
 - [ ] a
-`;
-  const result = sortTodos(input, SortOrder.COMPLETED_TOP);
-  expect(result.output).toBe(expectedOutput);
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_TOP)
+  expect(result.output).toBe(expectedOutput)
   expect(result.lineMap).toStrictEqual({
     0: 0,
     1: 3,
     2: 1,
     3: 2,
     4: 4,
-  });
-});
+  })
+})
+
+test("sort four-tier priority: incomplete > in-progress > completed > canceled (COMPLETED_BOTTOM)", () => {
+  const input = `
+- [x] completed
+- [ ] incomplete
+- [/] in-progress
+- [-] canceled
+- [!] also-in-progress
+`
+  // Expected order: incomplete first, then in-progress, then completed, then canceled
+  const expectedOutput = `
+- [ ] incomplete
+- [/] in-progress
+- [!] also-in-progress
+- [x] completed
+- [-] canceled
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_BOTTOM)
+  expect(result.output).toBe(expectedOutput)
+})
+
+test("sort four-tier priority: canceled > completed > in-progress > incomplete (COMPLETED_TOP)", () => {
+  const input = `
+- [ ] incomplete
+- [/] in-progress
+- [x] completed
+- [!] also-in-progress
+- [-] canceled
+`
+  // Expected order: canceled first, then completed, then in-progress, then incomplete
+  const expectedOutput = `
+- [-] canceled
+- [x] completed
+- [/] in-progress
+- [!] also-in-progress
+- [ ] incomplete
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_TOP)
+  expect(result.output).toBe(expectedOutput)
+})
+
+test("sort four-tier priority: incomplete > in-progress > completed > canceled (COMPLETED_BOTTOM)", () => {
+  const input = `
+Tasks list
+- [ ] last
+- [ ] aa
+- [ ] fkfkfk
+- [ ] first
+- [/] i think so
+- [/] bb
+- [x] now?
+- [-] fkfkfk
+- [x] second
+`
+  const expectedOutput = `
+Tasks list
+- [ ] last
+- [ ] aa
+- [ ] fkfkfk
+- [ ] first
+- [/] i think so
+- [/] bb
+- [x] now?
+- [x] second
+- [-] fkfkfk
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_BOTTOM)
+  expect(result.output).toBe(expectedOutput)
+})
 
 test("sort mixed, not sorted, completed at bottom", () => {
   const input = `
 - [ ] a
 - [x] b
 - [ ] c
-`;
+`
   const expectedOutput = `
 - [ ] a
 - [ ] c
 - [x] b
-`;
-  const result = sortTodos(input, SortOrder.COMPLETED_BOTTOM);
-  expect(result.output).toBe(expectedOutput);
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_BOTTOM)
+  expect(result.output).toBe(expectedOutput)
   expect(result.lineMap).toStrictEqual({
     0: 0,
     1: 1,
     2: 3,
     3: 2,
     4: 4,
-  });
-});
+  })
+})
 
 test("sort double list, not sorted", () => {
   const input = `
@@ -119,7 +188,7 @@ Hi
 \t- [ ] d
 \t- [x] e
 \t- [ ] f
-`;
+`
   const expectedOutput = `
 - [x] c
 - [ ] a
@@ -128,9 +197,9 @@ Hi
 \t- [x] e
 \t- [ ] d
 \t- [ ] f
-`;
-  const result = sortTodos(input, SortOrder.COMPLETED_TOP);
-  expect(result.output).toBe(expectedOutput);
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_TOP)
+  expect(result.output).toBe(expectedOutput)
   expect(result.lineMap).toStrictEqual({
     0: 0,
     1: 2,
@@ -141,8 +210,8 @@ Hi
     6: 5,
     7: 7,
     8: 8,
-  });
-});
+  })
+})
 
 test("sort very nested (tabs)", () => {
   const input = `
@@ -158,7 +227,7 @@ test("sort very nested (tabs)", () => {
 \t\t- [x] d2
 \t- [x] e
 \t- [ ] f
-`;
+`
   const expectedOutput = `
 - Today
 \t- [x] c
@@ -172,9 +241,9 @@ test("sort very nested (tabs)", () => {
 \t\t- [x] d2
 \t\t- [ ] d1
 \t- [ ] f
-`;
-  const result = sortTodos(input, SortOrder.COMPLETED_TOP);
-  expect(result.output).toBe(expectedOutput);
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_TOP)
+  expect(result.output).toBe(expectedOutput)
   expect(result.lineMap).toStrictEqual({
     0: 0,
     1: 1,
@@ -190,8 +259,8 @@ test("sort very nested (tabs)", () => {
     11: 8,
     12: 12,
     13: 13,
-  });
-});
+  })
+})
 
 test("sort very nested (variable spaces)", () => {
   const input = `
@@ -207,7 +276,7 @@ test("sort very nested (variable spaces)", () => {
 						- [x] d2
 	- [x] e
 	- [ ] f
-`;
+`
   const expectedOutput = `
 - Today
 	- [x] c
@@ -221,9 +290,9 @@ test("sort very nested (variable spaces)", () => {
 						- [x] d2
 						- [ ] d1
 	- [ ] f
-`;
-  const result = sortTodos(input, SortOrder.COMPLETED_TOP);
-  expect(result.output).toBe(expectedOutput);
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_TOP)
+  expect(result.output).toBe(expectedOutput)
   expect(result.lineMap).toStrictEqual({
     0: 0,
     1: 1,
@@ -239,22 +308,22 @@ test("sort very nested (variable spaces)", () => {
     11: 8,
     12: 12,
     13: 13,
-  });
-});
+  })
+})
 
 test("sort non-todos that look like todos", () => {
   const input = `
 Not a todo: - [ ] a
 -- [ ] b
 or this - [x] c
-`;
-  const result = sortTodos(input, SortOrder.COMPLETED_TOP);
-  expect(result.output).toBe(input);
+`
+  const result = sortTodos(input, SortOrder.COMPLETED_TOP)
+  expect(result.output).toBe(input)
   expect(result.lineMap).toStrictEqual({
     0: 0,
     1: 1,
     2: 2,
     3: 3,
     4: 4,
-  });
-});
+  })
+})
